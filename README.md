@@ -23,3 +23,7 @@ python prepare_data.py      # 下载全唐诗（chinese-poetry，MIT），繁转
 python gpt.py               # 训练第四课模型，存 ckpt_gpt.pt 与 loss 曲线
 python kvcache.py [--cpu]   # 第五课实验
 ```
+
+## 参考
+
+第一至四课的结构与部分代码写法参考 Andrej Karpathy 的 [Let's build GPT: from scratch](https://github.com/karpathy/ng-video-lecture)（MIT 许可）。语料换成中文全唐诗，KV cache 实验为新增。

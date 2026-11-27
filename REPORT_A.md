@@ -16,6 +16,8 @@
 
 **学法**：AI 讲原理、出题、批改；代码逐格阅读、运行。每课结束先用自己的话讲一遍核心概念，讲错再改，第一版与改对后的原话都保留在笔记本里。
 
+**参考**：第一至四课的结构与部分代码写法参考 Andrej Karpathy《Neural Networks: Zero to Hero》中的「Let's build GPT: from scratch」（代码 MIT 许可，github.com/karpathy/ng-video-lecture）。语料换成中文全唐诗，KV cache 实验为新增。
+
 **语料**：全唐诗（chinese-poetry，MIT 许可），57,603 首，繁转简后约 449 万字，词表 9273 个字。能公开复现；格式规整，模型学没学到结构一眼看得出。
 
 ## 一天做了什么

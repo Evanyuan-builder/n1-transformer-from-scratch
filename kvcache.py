@@ -73,6 +73,8 @@ def generate_naive(model, idx, n, step_times=None):
 
 @torch.no_grad()
 def generate_cached(model, idx, n, step_times=None):
+    # 位置编码和因果掩码只有 block_size 个位置，超出就算不了，直接报错，别悄悄出错
+    assert idx.shape[1] + n <= model.block_size, f"KV cache 版最多生成到 {model.block_size} 个字"
     cache = [[None] * len(b.sa.heads) for b in model.blocks]
     t = time.perf_counter()
     logits = forward_cached(model, idx, cache, 0)  # 先把开头整段算一遍（prefill）
@@ -83,7 +85,7 @@ def generate_cached(model, idx, n, step_times=None):
         if step_times is not None:
             step_times.append(time.perf_counter() - t)
         t = time.perf_counter()
-        if idx.shape[1] < model.block_size:
+        if idx.shape[1] < model.block_size:  # 最后一个字生成完就不用再算了
             logits = forward_cached(model, nxt, cache, idx.shape[1] - 1)
     return idx
 
@@ -115,6 +117,8 @@ def main():
     )
     max_diff = (full_logits - inc_logits).abs().max().item()
     print(f"逐字一致：{same} | logits 最大误差：{max_diff:.2e}")
+    assert same, "两种方法生成的字不一致，KV cache 写错了"
+    assert max_diff < 1e-3, f"logits 误差 {max_diff} 太大，KV cache 写错了"
     print("生成内容：", decode(out_cached))
 
     # 2. 速度（先各跑一遍预热，再各跑 5 遍取中位数）

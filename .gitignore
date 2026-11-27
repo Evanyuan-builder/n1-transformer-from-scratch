@@ -1,0 +1,8 @@
+# data.txt 由 prepare_data.py 生成，不进仓库
+data.txt
+# 早期用过的私人语料（含版权与私人内容），永不公开
+data_shengcai_private.txt
+*.pt
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store

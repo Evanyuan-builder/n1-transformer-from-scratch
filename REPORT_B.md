@@ -51,7 +51,9 @@
 
 ## 结果
 
-![差距曲线](b_gap.png)
+![按步数看差距](b_gap_step.png)
+
+![按 train loss 看差距](b_gap_loss.png)
 
 **第 5000 步的差距：**
 

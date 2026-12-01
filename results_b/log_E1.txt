@@ -1,0 +1,22 @@
+E1 | split random | n_embd 256 | device cuda | 参数量 9,524,281 | train 4,042,402 字 | val 449,226 字
+step     0 | train 9.287 | val 9.286 | 差距 -0.001 | 9s
+step   250 | train 5.869 | val 5.869 | 差距 0.000 | 53s
+step   500 | train 5.487 | val 5.490 | 差距 0.002 | 97s
+step   750 | train 5.240 | val 5.259 | 差距 0.019 | 140s
+step  1000 | train 5.072 | val 5.096 | 差距 0.024 | 184s
+step  1250 | train 4.926 | val 4.969 | 差距 0.043 | 228s
+step  1500 | train 4.823 | val 4.884 | 差距 0.061 | 271s
+step  1750 | train 4.736 | val 4.800 | 差距 0.064 | 315s
+step  2000 | train 4.651 | val 4.736 | 差距 0.085 | 359s
+step  2250 | train 4.574 | val 4.667 | 差距 0.093 | 402s
+step  2500 | train 4.521 | val 4.616 | 差距 0.096 | 446s
+step  2750 | train 4.444 | val 4.536 | 差距 0.092 | 490s
+step  3000 | train 4.392 | val 4.507 | 差距 0.115 | 534s
+step  3250 | train 4.327 | val 4.449 | 差距 0.122 | 577s
+step  3500 | train 4.292 | val 4.418 | 差距 0.126 | 621s
+step  3750 | train 4.242 | val 4.378 | 差距 0.136 | 665s
+step  4000 | train 4.211 | val 4.342 | 差距 0.130 | 709s
+step  4250 | train 4.163 | val 4.319 | 差距 0.156 | 745s
+step  4500 | train 4.133 | val 4.295 | 差距 0.162 | 771s
+step  4750 | train 4.099 | val 4.274 | 差距 0.175 | 796s
+step  5000 | train 4.078 | val 4.249 | 差距 0.171 | 822s

@@ -13,6 +13,7 @@
     python b_experiment.py --split tail   --n_embd 128 --tag E2
     python b_experiment.py --split random --n_embd 128 --tag E3
     python b_experiment.py --split random --n_embd 256 --tag E1_s1 --seed 1   # 量噪声：只换训练种子
+    python b_experiment.py --split random --n_embd 256 --tag E1_v1 --split_seed 1   # 量噪声：只换抽哪些诗当验证集
 """
 import argparse
 import json
@@ -55,7 +56,8 @@ def main():
     ap.add_argument("--n_embd", type=int, default=CONFIG["n_embd"])
     ap.add_argument("--tag", required=True)
     ap.add_argument("--max_iters", type=int, default=CONFIG["max_iters"])
-    ap.add_argument("--seed", type=int, default=CONFIG["seed"], help="只换训练种子（初始化、抽 batch）；验证集固定按 1337 抽")
+    ap.add_argument("--seed", type=int, default=CONFIG["seed"], help="只换训练种子（初始化、抽 batch）")
+    ap.add_argument("--split_seed", type=int, default=CONFIG["seed"], help="只换随机抽哪些诗当验证集（--split random 时才有用）")
     args = ap.parse_args()
 
     cfg = dict(CONFIG, n_embd=args.n_embd, max_iters=args.max_iters, seed=args.seed)
@@ -67,7 +69,7 @@ def main():
     else:
         device = "cpu"
 
-    train_data, val_data, vocab_size = load_split("data.txt", args.split, CONFIG["seed"])
+    train_data, val_data, vocab_size = load_split("data.txt", args.split, args.split_seed)
     model = GPT(vocab_size, cfg["block_size"], cfg["n_embd"], cfg["n_head"], cfg["n_layer"], cfg["dropout"]).to(device)
     n_params = sum(p.numel() for p in model.parameters())
     print(f"{args.tag} | split {args.split} | n_embd {cfg['n_embd']} | device {device} | 参数量 {n_params:,} "
@@ -102,7 +104,7 @@ def main():
         optimizer.step()
 
     os.makedirs("results_b", exist_ok=True)
-    json.dump(dict(tag=args.tag, split=args.split, config=cfg, n_params=n_params,
+    json.dump(dict(tag=args.tag, split=args.split, split_seed=args.split_seed, config=cfg, n_params=n_params,
                    train_chars=len(train_data), val_chars=len(val_data), device=device,
                    machine=platform.node(), torch=torch.__version__, seconds=round(time.time() - t0),
                    history=history),
